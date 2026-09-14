@@ -1,7 +1,7 @@
 'use client'
 
 import { motion } from 'framer-motion'
-import { FiArrowUpRight } from 'react-icons/fi'
+import { FiArrowUpRight, FiGithub, FiShare2 } from 'react-icons/fi'
 
 export default function ProjectCard({ project, index = 0 }) {
   return (
@@ -16,11 +16,19 @@ export default function ProjectCard({ project, index = 0 }) {
       {/* Header */}
       <div className="flex items-start justify-between mb-3">
         <span className="text-3xl">{project.icon}</span>
-        <FiArrowUpRight className="text-[#555] group-hover:text-[#ff6b9d] transition-colors text-lg opacity-0 group-hover:opacity-100 -translate-y-1 group-hover:translate-y-0 group-hover:translate-x-1 transition-all duration-200" />
+        {project.github ? (
+          <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-[#2a2a2a] bg-[#1f1f1f] text-[#999] text-xs transition-all duration-200 hover:text-[#ff6b9d] hover:border-[#ff6b9d]/50 hover:bg-[#ff6b9d]/10 hover:-translate-y-0.5">
+            <span className="font-medium">具体详情</span>
+            <FiGithub className="text-sm" />
+            <FiShare2 className="text-sm" />
+          </span>
+        ) : (
+          <FiArrowUpRight className="text-[#555] group-hover:text-[#ff6b9d] transition-colors text-lg opacity-0 group-hover:opacity-100 -translate-y-1 group-hover:translate-y-0 group-hover:translate-x-1 transition-all duration-200" />
+        )}
       </div>
 
       {/* Name & Description */}
-      <h3 className="text-lg font-bold text-white mb-2 group-hover:text-[#ff6b9d] transition-colors">
+      <h3 className="text-lg font-bold text-white mb-2 group-hover:text-[#ff6b9d] transition-colors line-clamp-2">
         {project.name}
       </h3>
       <p className="text-sm text-[#999] leading-relaxed mb-4 line-clamp-2">

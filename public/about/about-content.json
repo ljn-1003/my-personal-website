@@ -1,0 +1,94 @@
+{
+  "blocks": [
+    {
+      "id": "intro",
+      "text": "2022年，OpenAI推出ChatGPT，我开始接触LLM，主要用它来辅助编程学习",
+      "textAlign": "center",
+      "images": [],
+      "imageAlign": "left"
+    },
+    {
+      "id": "belief",
+      "text": "开始在学校利用AI编程接一些课设小单子，赚点零花钱",
+      "textAlign": "center",
+      "images": [],
+      "imageAlign": "left"
+    },
+    {
+      "id": "tech",
+      "text": "实习过程中，深刻认识到AI对于传统行业的提效和颠覆，觉得AI即将引领未来，学习",
+      "textAlign": "center",
+      "images": [],
+      "imageAlign": "left"
+    },
+    {
+      "id": "user",
+      "text": "借助 AI 辅助得物平台运营：收集爆款标题与文案作为语料，输入大模型仿写生成新内容，大幅提升标题文案产出效率。",
+      "textAlign": "center",
+      "images": [
+        {
+          "url": "/about/images/1789231958884-7238bbc9c509eabd94b9292821d34d1c.jpg",
+          "width": 221
+        },
+        {
+          "url": "/about/images/1789231964804-d4bc73a405a0941e9badaaa27c93da72.jpg",
+          "width": 219
+        },
+        {
+          "url": "/about/images/1789231969238-928652cc6eeee73887e61e99b72bcea2.jpg",
+          "width": 215
+        },
+        {
+          "url": "/about/images/1789231974039-ed8e1d4434224c81f7ddd327068900df.jpg",
+          "width": 223
+        },
+        {
+          "url": "/about/images/1789231980824-2c9944b000859cf118e22a771b10f547.jpg",
+          "width": 219
+        },
+        {
+          "url": "/about/images/1789231987126-76fe43b38a7a3010d3c63325aeadfc9c.jpg",
+          "width": 240
+        }
+      ],
+      "imageAlign": "center"
+    },
+    {
+      "id": "design",
+      "text": "  借助AI运营带AI 辅助女装带货账号运营：借助 AI 研究爆款内容，模仿其文案与视觉风格，快速产出可发布的素材。账号第 9 天出单，运营成本与启动阻力显著降低。货女装账号，第九天出单，研究爆款，模仿文案，风格，减小运营账号的成本，启动阻力小",
+      "textAlign": "center",
+      "images": [
+        {
+          "url": "/about/images/1789232318401-381b421ed1b05db7da27a0d93b271ce3.jpg",
+          "width": 284
+        },
+        {
+          "url": "/about/images/1789232405913-a7a98b1bbdd759a7aa1f47114d705396.jpg",
+          "width": 350
+        }
+      ],
+      "imageAlign": "center"
+    },
+    {
+      "id": "data",
+      "text": "AI 工具实战：临近毕业，高强度使用 Claude Code、Codex 等工具完成毕业课程设计，毕业材料加论文，毕业答辩PPT，接触了大量 skills、plugin。从配置、调用到组合成工作流，在持续实战中建立起对 AI 工具生态的系统理解，AI 应用能力得到极大锻炼。",
+      "textAlign": "center",
+      "images": [],
+      "imageAlign": "left"
+    },
+    {
+      "id": "ai-work",
+      "text": "AI 产品实践\n系统学习 AI 产品相关知识，覆盖工作流搭建、知识库构建、外部工具调用、Agent 搭建与 Vibe Coding。以自身需求为起点，先提升个人生产力，再放眼行业，并将所学针对具体需求产出 Demo 与最小 MVP，形成从学习到落地的闭环。",
+      "textAlign": "left",
+      "images": [],
+      "imageAlign": "center"
+    },
+    {
+      "id": "hiring",
+      "text": "持续努力中......",
+      "textAlign": "center",
+      "images": [],
+      "imageAlign": "left"
+    }
+  ]
+}

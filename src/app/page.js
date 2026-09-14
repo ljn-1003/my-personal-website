@@ -5,12 +5,14 @@ import { AnimatePresence } from 'framer-motion'
 import Sidebar from '@/components/Sidebar'
 import HomePage from '@/components/HomePage'
 import ProjectsPage from '@/components/ProjectsPage'
+import MediaPage from '@/components/MediaPage'
 import KnowledgePage from '@/components/KnowledgePage'
 import AboutPage from '@/components/AboutPage'
 
 const pages = {
   home: HomePage,
   projects: ProjectsPage,
+  media: MediaPage,
   knowledge: KnowledgePage,
   about: AboutPage,
 }

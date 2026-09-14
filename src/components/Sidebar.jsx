@@ -1,7 +1,7 @@
 'use client'
 
 import { motion } from 'framer-motion'
-import { FiHome, FiFolder, FiBookOpen, FiUser } from 'react-icons/fi'
+import { FiHome, FiFolder, FiBookOpen, FiUser, FiFilm } from 'react-icons/fi'
 import { FiGithub } from 'react-icons/fi'
 import { HiOutlineMail } from 'react-icons/hi'
 import { siteConfig, navLinks } from '@/constants/data'
@@ -9,6 +9,7 @@ import { siteConfig, navLinks } from '@/constants/data'
 const iconMap = {
   Home: FiHome,
   Projects: FiFolder,
+  Media: FiFilm,
   Knowledge: FiBookOpen,
   About: FiUser,
 }

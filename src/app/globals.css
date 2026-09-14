@@ -45,3 +45,12 @@ body {
   background: rgba(255, 107, 157, 0.3);
   color: #fff;
 }
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
