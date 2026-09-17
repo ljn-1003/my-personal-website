@@ -1,9 +1,9 @@
 export const siteConfig = {
-  name: '绯夜堤',
+  name: '绯',
   role: 'AI 实践者',
   avatar: '/avatar.svg',
-  github: 'https://github.com/feiyedi',
-  email: 'feiyedi@example.com',
+  github: 'https://github.com/ljn-1003',
+  email: '3433998491@qq.com',
 }
 
 export const navLinks = [
