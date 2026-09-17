@@ -1,6 +1,7 @@
 import { readdir, stat } from 'fs/promises'
 import { join, extname } from 'path'
 import { NextResponse } from 'next/server'
+import knowledgeManifest from '@/constants/knowledge-manifest.json'
 
 const typeMap = {
   '.pdf': 'pdf',
@@ -28,6 +29,11 @@ function getFileType(filename) {
 }
 
 export async function GET() {
+  // Vercel 上文件系统只读，public 目录不会出现在运行时，改用构建时生成的静态清单
+  if (process.env.NODE_ENV === 'production') {
+    return NextResponse.json(knowledgeManifest)
+  }
+
   try {
     const dirPath = join(process.cwd(), 'public', 'knowledge')
     const files = await readdir(dirPath)

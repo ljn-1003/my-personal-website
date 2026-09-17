@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { AnimatePresence } from 'framer-motion'
 import Sidebar from '@/components/Sidebar'
 import HomePage from '@/components/HomePage'
@@ -17,8 +17,15 @@ const pages = {
   about: AboutPage,
 }
 
+const validPages = ['home', 'projects', 'media', 'knowledge', 'about']
+
 export default function Page() {
   const [activePage, setActivePage] = useState('home')
+
+  useEffect(() => {
+    const p = new URLSearchParams(window.location.search).get('page')
+    if (p && validPages.includes(p)) setActivePage(p)
+  }, [])
 
   const ActiveComponent = pages[activePage]
 
@@ -28,7 +35,7 @@ export default function Page() {
 
       <main className="ml-72 flex-1 px-12 py-10 max-w-[1100px] min-h-screen">
         <AnimatePresence mode="wait">
-          <ActiveComponent key={activePage} />
+          <ActiveComponent key={activePage} onNavigate={setActivePage} />
         </AnimatePresence>
       </main>
     </div>

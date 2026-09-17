@@ -1,0 +1,94 @@
+{
+  "horizontal": [
+    {
+      "name": "aca282c50873c55b10f3b4448bdc0150_raw.mp4",
+      "filename": "1789215760916-aca282c50873c55b10f3b4448bdc0150_raw.mp4",
+      "url": "/media/horizontal/videos/1789215760916-aca282c50873c55b10f3b4448bdc0150_raw.mp4",
+      "type": "video",
+      "date": "2026-09-12",
+      "size": 45921893
+    }
+  ],
+  "vertical": [
+    {
+      "name": "4e88de64c19321525b883b79871fb5a3.mp4",
+      "filename": "1789217508758-4e88de64c19321525b883b79871fb5a3.mp4",
+      "url": "/media/vertical/videos/1789217508758-4e88de64c19321525b883b79871fb5a3.mp4",
+      "type": "video",
+      "date": "2026-09-12",
+      "size": 1256310
+    },
+    {
+      "name": "6454f66d8b7f28093732c54ad68f79c5.mp4",
+      "filename": "1789217525194-6454f66d8b7f28093732c54ad68f79c5.mp4",
+      "url": "/media/vertical/videos/1789217525194-6454f66d8b7f28093732c54ad68f79c5.mp4",
+      "type": "video",
+      "date": "2026-09-12",
+      "size": 1072051
+    },
+    {
+      "name": "a05e912a6b2901873305e3205f8c70bc.mp4",
+      "filename": "1789217530860-a05e912a6b2901873305e3205f8c70bc.mp4",
+      "url": "/media/vertical/videos/1789217530860-a05e912a6b2901873305e3205f8c70bc.mp4",
+      "type": "video",
+      "date": "2026-09-12",
+      "size": 4241635
+    },
+    {
+      "name": "e3f3758e4d178735a4ff72ab4c9e5e49.mp4",
+      "filename": "1789217536876-e3f3758e4d178735a4ff72ab4c9e5e49.mp4",
+      "url": "/media/vertical/videos/1789217536876-e3f3758e4d178735a4ff72ab4c9e5e49.mp4",
+      "type": "video",
+      "date": "2026-09-12",
+      "size": 2553454
+    },
+    {
+      "name": "aec4634731fc8f5444f64db8710883c2.jpg",
+      "filename": "1789217544798-aec4634731fc8f5444f64db8710883c2.jpg",
+      "url": "/media/vertical/images/1789217544798-aec4634731fc8f5444f64db8710883c2.jpg",
+      "type": "image",
+      "date": "2026-09-12",
+      "size": 323528
+    },
+    {
+      "name": "7731f3546ee3b02e6e542daa07507005.jpg",
+      "filename": "1789217552722-7731f3546ee3b02e6e542daa07507005.jpg",
+      "url": "/media/vertical/images/1789217552722-7731f3546ee3b02e6e542daa07507005.jpg",
+      "type": "image",
+      "date": "2026-09-12",
+      "size": 338087
+    },
+    {
+      "name": "19041339c4e1294d3bdf6bfec3cdf52c.jpg",
+      "filename": "1789217562690-19041339c4e1294d3bdf6bfec3cdf52c.jpg",
+      "url": "/media/vertical/images/1789217562690-19041339c4e1294d3bdf6bfec3cdf52c.jpg",
+      "type": "image",
+      "date": "2026-09-12",
+      "size": 217975
+    },
+    {
+      "name": "106c8418ab4bd8faf2d7a2855700c5de.jpg",
+      "filename": "1789217567808-106c8418ab4bd8faf2d7a2855700c5de.jpg",
+      "url": "/media/vertical/images/1789217567808-106c8418ab4bd8faf2d7a2855700c5de.jpg",
+      "type": "image",
+      "date": "2026-09-12",
+      "size": 204065
+    },
+    {
+      "name": "2de6d3dc7cc61563edb63a206ab1f089.jpg",
+      "filename": "1789217574655-2de6d3dc7cc61563edb63a206ab1f089.jpg",
+      "url": "/media/vertical/images/1789217574655-2de6d3dc7cc61563edb63a206ab1f089.jpg",
+      "type": "image",
+      "date": "2026-09-12",
+      "size": 367319
+    },
+    {
+      "name": "4d376f2f32dcc6bf1598055bb1da5474.jpg",
+      "filename": "1789217581671-4d376f2f32dcc6bf1598055bb1da5474.jpg",
+      "url": "/media/vertical/images/1789217581671-4d376f2f32dcc6bf1598055bb1da5474.jpg",
+      "type": "image",
+      "date": "2026-09-12",
+      "size": 188718
+    }
+  ]
+}

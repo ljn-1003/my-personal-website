@@ -1,8 +1,8 @@
 import './globals.css'
 
 export const metadata = {
-  title: '刘佳楠 | AI Product Manager',
-  description: 'Personal portfolio of 刘佳楠 — AI Product Manager',
+  title: '刘佳楠 | AI 实践者',
+  description: '刘佳楠的个人作品集 — AI 实践者 · Building things with AI',
 }
 
 export default function RootLayout({ children }) {

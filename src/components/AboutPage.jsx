@@ -7,15 +7,14 @@ import {
   FiSave,
   FiTrash2,
   FiImage,
-  FiArrowDown,
-  FiDownload,
   FiX,
   FiAlignLeft,
   FiAlignCenter,
   FiAlignRight,
   FiPlus,
 } from 'react-icons/fi'
-import { aboutData } from '@/constants/data'
+
+const isProduction = process.env.NODE_ENV === 'production'
 
 const MIN_W = 120
 const MAX_W = 900
@@ -66,6 +65,7 @@ export default function AboutPage() {
 
   const normalizeBlock = (b) => ({
     ...b,
+    title: typeof b.title === 'string' ? b.title : '',
     images: Array.isArray(b.images) ? b.images : b.image ? [b.image] : [],
   })
 
@@ -107,7 +107,7 @@ export default function AboutPage() {
   const addBlock = () => {
     setDraft((d) => [
       ...d,
-      { id: genId('b'), text: '', textAlign: 'left', images: [], imageAlign: 'left' },
+      { id: genId('b'), title: '', text: '', textAlign: 'left', images: [], imageAlign: 'left' },
     ])
   }
 
@@ -275,95 +275,103 @@ export default function AboutPage() {
             </motion.h2>
           </div>
 
-          <div className="flex items-center gap-2 shrink-0">
-            <a
-              href={aboutData.resumePdf}
-              download
-              className="flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-medium text-[#888] border border-[#333] hover:text-[#ff6b9d] hover:border-[#ff6b9d]/40 transition-colors"
-            >
-              <FiDownload />
-              下载简历
-            </a>
-            {editing ? (
-              <button
-                onClick={cancelEditing}
-                className="flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-medium text-[#888] border border-[#333] hover:text-white hover:border-[#555] transition-colors"
-              >
-                <FiX />
-                取消
-              </button>
-            ) : (
-              <button
-                onClick={startEditing}
-                className="flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-medium bg-[#ff6b9d]/10 border border-[#ff6b9d]/30 text-[#ff6b9d] hover:bg-[#ff6b9d]/20 transition-colors"
-              >
-                <FiEdit2 />
-                编辑
-              </button>
-            )}
-          </div>
+          {!isProduction && (
+            <div className="flex items-center gap-2 shrink-0">
+              {editing ? (
+                <button
+                  onClick={cancelEditing}
+                  className="flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-medium text-[#888] border border-[#333] hover:text-white hover:border-[#555] transition-colors"
+                >
+                  <FiX />
+                  取消
+                </button>
+              ) : (
+                <button
+                  onClick={startEditing}
+                  className="flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-medium bg-[#ff6b9d]/10 border border-[#ff6b9d]/30 text-[#ff6b9d] hover:bg-[#ff6b9d]/20 transition-colors"
+                >
+                  <FiEdit2 />
+                  编辑
+                </button>
+              )}
+            </div>
+          )}
         </div>
       </section>
 
-      {/* 大框容器 */}
-      <div className="bg-[#1a1a1a] border border-[#2a2a2a] rounded-2xl p-8 md:p-10">
+      {/* 能力时间线 */}
+      <div className="relative pb-6">
+        {/* 纵向连接线 */}
+        <span className="absolute left-[6px] top-4 bottom-6 w-px bg-gradient-to-b from-[#ff6b9d]/25 via-[#2a2a2a] to-transparent" />
+
         {loading ? (
-          <div className="py-20 text-center text-[#666]">加载中...</div>
+          <div className="py-24 text-center text-[#666]">加载中...</div>
         ) : currentBlocks.length === 0 ? (
-          <div className="py-20 text-center text-[#666]">
+          <div className="py-24 text-center text-[#666]">
             <p className="text-lg mb-2">暂无内容</p>
-            <p className="text-sm">点击右上角「编辑」开始撰写你的介绍</p>
+            <p className="text-sm">点击右上角「编辑」开始添加能力</p>
           </div>
         ) : (
-          <div className={editing ? 'pb-4' : ''}>
+          <div className="space-y-6">
             {currentBlocks.map((block, i) => (
-              <div key={block.id}>
-                {i > 0 && (
-                  <div className="flex justify-center py-2">
-                    <FiArrowDown className="text-[#ff6b9d]" />
-                  </div>
-                )}
+              <div key={block.id} className="relative pl-12">
+                {/* 节点圆点 */}
+                <span className="absolute left-0 top-2 w-[13px] h-[13px] rounded-full bg-[#ff6b9d] shadow-[0_0_16px_rgba(255,107,157,0.7)] ring-4 ring-[#ff6b9d]/10" />
+                {/* 序号 */}
+                <span className="absolute left-6 top-1 text-[10px] font-mono tracking-widest text-[#ff6b9d]/40">
+                  {String(i + 1).padStart(2, '0')}
+                </span>
 
-                <div className="flex items-start gap-4 group">
-                  {/* 节点圆点 */}
-                  <span className="mt-2 w-3 h-3 shrink-0 rounded-full bg-[#ff6b9d] shadow-[0_0_8px_rgba(255,107,157,0.6)]" />
+                {/* 能力卡片 */}
+                <div
+                  className={`rounded-2xl border bg-[#141414] p-6 transition-all duration-300 ${
+                    editing
+                      ? 'border-[#ff6b9d]/25'
+                      : 'border-[#232323] hover:border-[#ff6b9d]/30 hover:shadow-[0_0_36px_rgba(255,107,157,0.08)]'
+                  }`}
+                >
+                  {editing ? (
+                    <>
+                      {/* 标题输入 */}
+                      <div className="flex items-start gap-3 mb-4">
+                        <input
+                          value={block.title}
+                          onChange={(e) => updateBlock(block.id, { title: e.target.value })}
+                          placeholder="能力标题"
+                          className="flex-1 bg-transparent text-lg font-bold text-[#ff6b9d] placeholder:text-[#ff6b9d]/30 outline-none border-b border-transparent focus:border-[#ff6b9d]/30 transition-colors pb-1.5"
+                        />
+                        <button
+                          onClick={() => removeBlock(block.id)}
+                          aria-label="删除能力"
+                          className="shrink-0 p-2 text-[#888] hover:text-[#ff6b9d] hover:bg-[#ff6b9d]/10 rounded-lg transition-colors"
+                        >
+                          <FiTrash2 className="text-base" />
+                        </button>
+                      </div>
 
-                  <div className="flex-1 min-w-0 space-y-4">
-                    {/* 文字 */}
-                    {editing ? (
+                      {/* 文字 */}
                       <div className="space-y-2">
                         <textarea
                           value={block.text}
                           onChange={(e) => updateBlock(block.id, { text: e.target.value })}
-                          rows={Math.max(2, block.text.split('\n').length)}
+                          rows={Math.max(3, block.text.split('\n').length)}
                           placeholder="输入内容..."
                           style={{ textAlign: block.textAlign }}
-                          className="w-full bg-[#141414] text-white text-base leading-relaxed resize-none outline-none border border-[#2a2a2a] rounded-xl px-4 py-3 focus:border-[#ff6b9d]/50 placeholder:text-[#555] transition-colors"
+                          className="w-full bg-[#0f0f0f] text-white text-base leading-relaxed resize-none outline-none border border-[#2a2a2a] rounded-xl px-4 py-3 focus:border-[#ff6b9d]/50 placeholder:text-[#555] transition-colors"
                         />
                         <AlignPicker
                           value={block.textAlign}
                           onChange={(a) => updateBlock(block.id, { textAlign: a })}
                         />
                       </div>
-                    ) : (
-                      block.text && (
-                        <p
-                          className="text-white text-base leading-relaxed whitespace-pre-line"
-                          style={{ textAlign: block.textAlign }}
-                        >
-                          {block.text}
-                        </p>
-                      )
-                    )}
 
-                    {/* 图片区 */}
-                    {editing ? (
+                      {/* 图片区 */}
                       <div
                         onDragEnter={(e) => handleDragEnter(e, block.id)}
                         onDragOver={handleDragOver}
                         onDragLeave={handleDragLeave}
                         onDrop={(e) => handleDrop(e, block.id)}
-                        className={`rounded-xl border border-dashed p-3 transition-colors ${
+                        className={`mt-4 rounded-xl border border-dashed p-3 transition-colors ${
                           dragTarget === block.id
                             ? 'border-[#ff6b9d] bg-[#ff6b9d]/5'
                             : 'border-[#2a2a2a]'
@@ -418,9 +426,24 @@ export default function AboutPage() {
                           />
                         </div>
                       </div>
-                    ) : (
-                      block.images.length > 0 && (
-                        <div className={`flex flex-wrap gap-3 items-start ${justifyMap[block.imageAlign]}`}>
+                    </>
+                  ) : (
+                    <>
+                      {block.title && (
+                        <h3 className="text-lg font-bold mb-3 bg-gradient-to-r from-[#ff6b9d] to-[#ff9ec1] bg-clip-text text-transparent">
+                          {block.title}
+                        </h3>
+                      )}
+                      {block.text && (
+                        <p
+                          className="text-[#b0b0b0] text-base leading-relaxed whitespace-pre-line"
+                          style={{ textAlign: block.textAlign }}
+                        >
+                          {block.text}
+                        </p>
+                      )}
+                      {block.images.length > 0 && (
+                        <div className={`mt-4 flex flex-wrap gap-3 items-start ${justifyMap[block.imageAlign]}`}>
                           {block.images.map((img, idx) => (
                             <img
                               key={idx}
@@ -431,18 +454,8 @@ export default function AboutPage() {
                             />
                           ))}
                         </div>
-                      )
-                    )}
-                  </div>
-
-                  {editing && (
-                    <button
-                      onClick={() => removeBlock(block.id)}
-                      aria-label="删除"
-                      className="opacity-0 group-hover:opacity-100 shrink-0 mt-1 p-1.5 text-[#888] hover:text-[#ff6b9d] hover:bg-[#ff6b9d]/10 rounded-lg transition-all"
-                    >
-                      <FiTrash2 />
-                    </button>
+                      )}
+                    </>
                   )}
                 </div>
               </div>
@@ -459,7 +472,7 @@ export default function AboutPage() {
             className="flex items-center gap-1.5 px-3 py-2 rounded-lg text-sm text-[#ccc] hover:text-[#ff6b9d] hover:bg-[#ff6b9d]/10 transition-colors"
           >
             <FiPlus />
-            段落
+            添加能力
           </button>
           <span className="w-px h-5 bg-[#2a2a2a]" />
           <button

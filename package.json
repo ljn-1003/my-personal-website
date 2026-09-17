@@ -3,8 +3,8 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
+    "dev": "node scripts/generate-manifests.mjs && next dev -p 3800",
+    "build": "node scripts/generate-manifests.mjs && next build",
     "start": "next start",
     "lint": "next lint"
   },

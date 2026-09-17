@@ -2,10 +2,18 @@ import { readFile, writeFile, mkdir } from 'fs/promises'
 import { join } from 'path'
 import { NextResponse } from 'next/server'
 import { defaultAboutBlocks } from '@/constants/data'
+import aboutJson from '@/constants/about-content.json'
 
 const contentPath = () => join(process.cwd(), 'public', 'about', 'about-content.json')
 
 export async function GET() {
+  // Vercel 上文件系统只读，public 目录不会出现在运行时，改用构建时固化的内容
+  if (process.env.NODE_ENV === 'production') {
+    return NextResponse.json({
+      blocks: Array.isArray(aboutJson.blocks) ? aboutJson.blocks : defaultAboutBlocks,
+    })
+  }
+
   try {
     const raw = await readFile(contentPath(), 'utf-8')
     const data = JSON.parse(raw)

@@ -36,8 +36,7 @@ export default function ProjectsPage() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.2 }}
         >
-          涵盖 AI 应用、数据平台、设计系统等领域，我关注的是技术如何真正解决用户问题。
-          每个项目都经历了从需求调研、方案设计到落地上线的完整流程。
+          这里是我用 AI 做过的一些小项目，大多是 Demo 和想法验证。
         </motion.p>
       </section>
 
@@ -55,17 +54,6 @@ export default function ProjectsPage() {
         ))}
       </div>
 
-      {/* View More */}
-      <motion.div
-        className="text-center pb-8"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 0.8 }}
-      >
-        <button className="px-8 py-3 rounded-full border border-[#333] text-[#888] text-sm hover:text-[#ff6b9d] hover:border-[#ff6b9d]/40 transition-all duration-200">
-          查看更多项目
-        </button>
-      </motion.div>
     </motion.div>
   )
 }
